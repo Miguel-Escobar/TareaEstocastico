@@ -1,0 +1,44 @@
+[project]
+name = "fractura-pinns"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "torch>=2.10.0.dev20251018; sys_platform == 'linux'",
+    "torchaudio>=2.10.0.dev20251019; sys_platform == 'linux'",
+    "torchvision>=0.25.0.dev20251019; sys_platform == 'linux'",
+    "pytorch-triton-rocm == 3.5.0+git7416ffcb; sys_platform == 'linux'",
+    "torch>=2.9.0 ; sys_platform == 'darwin'",
+    "torchvision>=0.24.0 ; sys_platform == 'darwin'",
+    "torchaudio>=2.9.0 ; sys_platform == 'darwin'",
+    "wandb>=0.22.2",
+    "jupyter>=1.1.1",
+]
+
+[[tool.uv.index]]
+name = "pytorch-rocm"
+url = "https://download.pytorch.org/whl/nightly/rocm7.0"
+explicit = true
+
+[tool.uv.sources]
+torch = [
+  { index = "pytorch-rocm", marker = "sys_platform == 'linux'" },
+]
+torchvision = [
+  { index = "pytorch-rocm", marker = "sys_platform == 'linux'" },
+]
+torchaudio = [
+  { index = "pytorch-rocm", marker = "sys_platform == 'linux'" },
+]
+pytorch-triton-rocm = [
+  { index = "pytorch-rocm", marker = "sys_platform == 'linux'" },
+]
+
+[dependency-groups]
+dev = [
+    "nox>=2025.10.16",
+    "pytest>=8.4.2",
+    "python-lsp-server>=1.13.1",
+    "ty>=0.0.1a23; sys_platform == 'darwin'",
+]
